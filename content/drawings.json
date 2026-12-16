@@ -1,0 +1,248 @@
+{
+ "bonoful-tower": {
+  "path": "/drawings/bonoful-tower.pdf",
+  "size": 9509159,
+  "pages": [
+   {
+    "src": "/drawings/bonoful-tower/01.webp",
+    "w": 1500,
+    "h": 1062,
+    "title": "Cover sheet"
+   },
+   {
+    "src": "/drawings/bonoful-tower/02.webp",
+    "w": 1500,
+    "h": 1062,
+    "title": "Ground floor plan"
+   },
+   {
+    "src": "/drawings/bonoful-tower/03.webp",
+    "w": 1500,
+    "h": 1062,
+    "title": "Typical floor plan"
+   },
+   {
+    "src": "/drawings/bonoful-tower/04.webp",
+    "w": 1500,
+    "h": 1062,
+    "title": "Typical floor furniture layout"
+   },
+   {
+    "src": "/drawings/bonoful-tower/05.webp",
+    "w": 1061,
+    "h": 1500,
+    "title": "Front elevation"
+   },
+   {
+    "src": "/drawings/bonoful-tower/06.webp",
+    "w": 1061,
+    "h": 1500,
+    "title": "East elevation"
+   },
+   {
+    "src": "/drawings/bonoful-tower/07.webp",
+    "w": 1061,
+    "h": 1500,
+    "title": "South elevation"
+   },
+   {
+    "src": "/drawings/bonoful-tower/08.webp",
+    "w": 1061,
+    "h": 1500,
+    "title": "North elevation"
+   },
+   {
+    "src": "/drawings/bonoful-tower/09.webp",
+    "w": 1061,
+    "h": 1500,
+    "title": "Section A-A"
+   },
+   {
+    "src": "/drawings/bonoful-tower/10.webp",
+    "w": 1061,
+    "h": 1500,
+    "title": "Section B-B and lift section"
+   }
+  ]
+ },
+ "brahmaputra-arch-lake-view": {
+  "path": "/drawings/brahmaputra-arch-lake-view.pdf",
+  "size": 11386995,
+  "pages": [
+   {
+    "src": "/drawings/brahmaputra-arch-lake-view/01.webp",
+    "w": 1061,
+    "h": 1500,
+    "title": "Ground floor plan, commercial"
+   },
+   {
+    "src": "/drawings/brahmaputra-arch-lake-view/02.webp",
+    "w": 1061,
+    "h": 1500,
+    "title": "1st to 6th floor plan, commercial"
+   },
+   {
+    "src": "/drawings/brahmaputra-arch-lake-view/03.webp",
+    "w": 1061,
+    "h": 1500,
+    "title": "Typical floor plan"
+   },
+   {
+    "src": "/drawings/brahmaputra-arch-lake-view/04.webp",
+    "w": 1061,
+    "h": 1500,
+    "title": "Typical floor plan, Building 01"
+   },
+   {
+    "src": "/drawings/brahmaputra-arch-lake-view/05.webp",
+    "w": 1500,
+    "h": 1061,
+    "title": "Typical floor plan, Building 02"
+   },
+   {
+    "src": "/drawings/brahmaputra-arch-lake-view/06.webp",
+    "w": 1500,
+    "h": 1061,
+    "title": "Typical floor plan, Building 03"
+   },
+   {
+    "src": "/drawings/brahmaputra-arch-lake-view/07.webp",
+    "w": 1061,
+    "h": 1500,
+    "title": "Typical floor plan, Building 04"
+   },
+   {
+    "src": "/drawings/brahmaputra-arch-lake-view/08.webp",
+    "w": 1061,
+    "h": 1500,
+    "title": "Typical floor plan, Building 05"
+   },
+   {
+    "src": "/drawings/brahmaputra-arch-lake-view/09.webp",
+    "w": 1061,
+    "h": 1500,
+    "title": "Typical floor plan, Building 06"
+   }
+  ]
+ },
+ "maison-one": {
+  "path": "/drawings/maison-one.pdf",
+  "size": 69483387,
+  "pages": [
+   {
+    "src": "/drawings/maison-one/01.webp",
+    "w": 1057,
+    "h": 1500,
+    "title": "Cover"
+   },
+   {
+    "src": "/drawings/maison-one/02.webp",
+    "w": 1057,
+    "h": 1500,
+    "title": "Location map"
+   },
+   {
+    "src": "/drawings/maison-one/03.webp",
+    "w": 1119,
+    "h": 1500,
+    "title": "Front view"
+   },
+   {
+    "src": "/drawings/maison-one/04.webp",
+    "w": 1116,
+    "h": 1500,
+    "title": "View from the street"
+   },
+   {
+    "src": "/drawings/maison-one/05.webp",
+    "w": 1120,
+    "h": 1500,
+    "title": "Corner view at dusk"
+   },
+   {
+    "src": "/drawings/maison-one/06.webp",
+    "w": 1115,
+    "h": 1500,
+    "title": "Aerial view"
+   },
+   {
+    "src": "/drawings/maison-one/07.webp",
+    "w": 1064,
+    "h": 1500,
+    "title": "Balcony detail"
+   },
+   {
+    "src": "/drawings/maison-one/08.webp",
+    "w": 1113,
+    "h": 1500,
+    "title": "Arrival view"
+   },
+   {
+    "src": "/drawings/maison-one/09.webp",
+    "w": 1051,
+    "h": 1500,
+    "title": "Semi-basement plan"
+   },
+   {
+    "src": "/drawings/maison-one/10.webp",
+    "w": 1052,
+    "h": 1500,
+    "title": "Ground floor plan"
+   },
+   {
+    "src": "/drawings/maison-one/11.webp",
+    "w": 1157,
+    "h": 1500,
+    "title": "1st floor plan"
+   },
+   {
+    "src": "/drawings/maison-one/12.webp",
+    "w": 1041,
+    "h": 1500,
+    "title": "Typical floor plan"
+   },
+   {
+    "src": "/drawings/maison-one/13.webp",
+    "w": 1152,
+    "h": 1500,
+    "title": "Unit A"
+   },
+   {
+    "src": "/drawings/maison-one/14.webp",
+    "w": 1161,
+    "h": 1500,
+    "title": "Unit B"
+   },
+   {
+    "src": "/drawings/maison-one/15.webp",
+    "w": 1160,
+    "h": 1500,
+    "title": "Unit C"
+   },
+   {
+    "src": "/drawings/maison-one/16.webp",
+    "w": 1156,
+    "h": 1500,
+    "title": "Unit D"
+   },
+   {
+    "src": "/drawings/maison-one/17.webp",
+    "w": 1118,
+    "h": 1500,
+    "title": "Rooftop"
+   },
+   {
+    "src": "/drawings/maison-one/18.webp",
+    "w": 1052,
+    "h": 1500,
+    "title": "Building information"
+   },
+   {
+    "src": "/drawings/maison-one/19.webp",
+    "w": 1500,
+    "h": 845,
+    "title": "Exterior view"
+   }
+  ]
+ }
+}
