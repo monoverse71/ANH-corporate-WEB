@@ -14,6 +14,7 @@ Open **SQL Editor** and run these files from `supabase/migrations`, one at a tim
 6. `0006_project_data.sql`: the details of the four active projects
 7. `0007_project_drawings.sql`: architectural PDFs, expected completion, and the rule that only super admins change drawings
 8. `0008_approved_details.sql`: the approved project details and the three drawing sets
+9. `0009_founder_and_homepage.sql`: the official designation and the homepage headlines
 
 ### Upgrading an existing database
 

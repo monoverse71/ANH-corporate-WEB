@@ -1,22 +1,22 @@
 import { notFound } from "next/navigation";
 import { ProjectNotes, type Note } from "@/components/admin/notes";
 import { RecordForm } from "@/components/admin/record-form";
-import { requireAdmin } from "@/lib/admin/auth";
+import { loadWithAdmin } from "@/lib/admin/auth";
 import { saveRecord } from "@/lib/admin/actions";
 import { MODULES, type Values } from "@/lib/admin/modules";
-import { serverClient } from "@/lib/supabase/server";
 
 export default async function Edit({ params, searchParams }: { params: Promise<{ module: string; id: string }>; searchParams: Promise<{ saved?: string }> }) {
   const { module, id } = await params;
   const m = Object.hasOwn(MODULES, module) ? MODULES[module]! : notFound();
-  const admin = await requireAdmin(m.permission);
-  const db = await serverClient();
   const isNew = id === "new";
-  let row: Values | null = null;
+  const galleries = m.fields.filter((f) => f.type === "gallery");
+  const [admin, [found, projectList, noteList]] = await loadWithAdmin(m.permission, (db) => Promise.all([
+    isNew ? null : db.from(m.table).select(["*", ...galleries.map((g) => `${g.table}(path,alt,sort_order)`)].join(",")).eq("id", id).maybeSingle(),
+    m.fields.some((f) => f.type === "project") ? db.from("projects").select("id,name").order("name") : null,
+    !isNew && m.key === "projects" ? db.from("project_notes").select("id,topic,detail,is_resolved").eq("project_id", id).order("is_resolved").order("created_at") : null,
+  ]));
+  const row = (found?.data ?? null) as Values | null;
   if (!isNew) {
-    const galleries = m.fields.filter((f) => f.type === "gallery");
-    const q = db.from(m.table).select(["*", ...galleries.map((g) => `${g.table}(path,alt,sort_order)`)].join(",")).eq("id", id);
-    row = (await q.maybeSingle()).data as Values | null;
     if (!row) notFound();
     for (const g of galleries) row[g.name] = (row[g.table] as { sort_order: number }[]).sort((a, b) => a.sort_order - b.sort_order);
   }
@@ -28,8 +28,8 @@ export default async function Edit({ params, searchParams }: { params: Promise<{
     if (f.type === "gallery") initial[f.name] = (initial[f.name] as { path: string; alt: string }[]).map(({ path, alt }) => ({ path, alt }));
     if (f.type === "image" && f.altField) initial[f.altField] = row?.[f.altField] ?? "";
   }
-  const projects = m.fields.some((f) => f.type === "project") ? (await db.from("projects").select("id,name").order("name")).data ?? [] : [];
-  const notes = row && m.key === "projects" ? ((await db.from("project_notes").select("id,topic,detail,is_resolved").eq("project_id", id).order("is_resolved").order("created_at")).data ?? []) as Note[] : null;
+  const projects = projectList?.data ?? [];
+  const notes = noteList ? ((noteList.data ?? []) as Note[]) : null;
   const path = row && m.publicPath?.(row);
   return (
     <>

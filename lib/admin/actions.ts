@@ -92,11 +92,9 @@ export async function moveRecord(key: string, id: string, by: -1 | 1): Promise<R
   const from = data.findIndex((r) => r.id === id), to = from + Math.sign(by);
   if (from < 0 || to < 0 || to >= data.length) return { ok: true };
   data.splice(to, 0, data.splice(from, 1)[0]!);
-  for (const [i, r] of data.entries()) {
-    if (r.sort_order === (i + 1) * 10) continue;
-    const u = await db.from(m.table).update({ sort_order: (i + 1) * 10 }).eq("id", r.id);
-    if (u.error) return explain(u.error);
-  }
+  const saved = await Promise.all(data.flatMap((r, i) => (r.sort_order === (i + 1) * 10 ? [] : [db.from(m.table).update({ sort_order: (i + 1) * 10 }).eq("id", r.id)])));
+  const failed = saved.find((u) => u.error);
+  if (failed?.error) return explain(failed.error);
   refreshSite();
   return { ok: true };
 }
@@ -135,7 +133,7 @@ export async function saveSetting(key: string, _id: string | null, input: Values
   if (!data) return { errors, error: "Please check the highlighted fields." };
   const { data: row, error } = await (await serverClient()).from("site_settings").update({ value: data }).eq("key", key).select("key").maybeSingle();
   if (error) return explain(error);
-  if (!row) return { error: "This setting is missing from the database. Run the seed migration." };
+  if (!row) return { error: "This section is missing from the database. Run the missing files in supabase/migrations first." };
   refreshSite();
   return { ok: true };
 }

@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { HoverLink } from "./hover-link";
 import { useState, useTransition } from "react";
 import { deleteInquiry, deleteMedia, deleteRecord, moveRecord, setFlag, updateInquiry, type Result } from "@/lib/admin/actions";
 import { telHref } from "@/lib/format";
@@ -32,8 +32,8 @@ export function RecordList({ moduleKey, rows, sortable }: { moduleKey: string; r
       <ul className="list" aria-busy={pending}>
         {shown.map((r, i) => (
           <li key={r.id}>
-            <span className="list-pic">{r.image && <Thumb path={r.image} />}</span>
-            <div className="list-main"><Link href={`/admin/${moduleKey}/${r.id}`}>{r.title}</Link><span>{r.subtitle}</span></div>
+            <span className="list-pic">{r.image && <Thumb path={r.image} width={60} />}</span>
+            <div className="list-main"><HoverLink href={`/admin/${moduleKey}/${r.id}`}>{r.title}</HoverLink><span>{r.subtitle}</span></div>
             <label className="switch"><input type="checkbox" checked={r.published} disabled={pending} onChange={(e) => run(() => setFlag(moduleKey, r.id, "is_published", e.target.checked))} /><span>{r.scheduled ? "Scheduled" : r.published ? "Published" : "Draft"}</span></label>
             {r.active !== null && <label className="switch"><input type="checkbox" checked={r.active} disabled={pending} onChange={(e) => run(() => setFlag(moduleKey, r.id, "is_active", e.target.checked))} /><span>Active</span></label>}
             {r.featured !== null && <label className="switch"><input type="checkbox" checked={r.featured} disabled={pending} onChange={(e) => run(() => setFlag(moduleKey, r.id, "is_featured", e.target.checked))} /><span>Featured</span></label>}

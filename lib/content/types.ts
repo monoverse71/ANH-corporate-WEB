@@ -48,6 +48,8 @@ export type Settings = {
   principles: { headline: string; items: TitledText[] };
   approach: { headline: string; text: string; items: TitledText[] };
   leadership: { name: string; title: string; intro: string; photo_path: string; profile_url: string; cta_label: string };
+  /** Headlines of the homepage chapters that have no section of their own elsewhere. */
+  experience: { projects_headline: string; projects_text: string; rooms_headline: string; rooms_text: string; closing_headline: string; closing_text: string };
   navigation: { items: { label: string; href: string }[]; cta_label: string };
   footer: { intro: string };
 };

@@ -103,14 +103,11 @@ export function Video({ url, title }: { url: string; title: string }) {
 export function Leadership({ data, level = 2 }: { data: Settings["leadership"]; level?: 1 | 2 }) {
   const H = `h${level}` as "h1" | "h2";
   return (
-    <section className="leader" id="leadership">
+    <section className="leader" id="leadership" data-portrait={Boolean(data.photo_path) || undefined}>
       <div className="wrap">
-        <div className="leader-pic notch">
-          {data.photo_path ? <Picture path={data.photo_path} alt={`Portrait of ${data.name}`} sizes="(min-width: 900px) 40vw, 100vw" /> : <Mark />}
-        </div>
-        <div>
-          <p className="role">{data.title}</p>
-          <H>{data.name}</H>
+        {data.photo_path && <div className="leader-pic notch wipe"><Picture path={data.photo_path} alt={`Portrait of ${data.name}`} sizes="(min-width: 900px) 40vw, 100vw" /></div>}
+        <header><H>{data.name}</H><p className="role">{data.title}</p></header>
+        <div className="leader-text">
           <Prose text={data.intro} />
           <a className="btn" href={data.profile_url} rel="noopener">{data.cta_label}</a>
         </div>

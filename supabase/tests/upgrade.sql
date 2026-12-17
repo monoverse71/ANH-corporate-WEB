@@ -1,4 +1,4 @@
--- A site already running on 0001–0004, with edits made in the dashboard, must keep every edit after 0005 to 0008.
+-- A site already running on 0001–0004, with edits made in the dashboard, must keep every edit after 0005 to 0009.
 \set ON_ERROR_STOP 1
 do $$
 declare r record; n int;

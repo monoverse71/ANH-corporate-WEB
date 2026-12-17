@@ -1,6 +1,6 @@
 {
   "name": "anh-website",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "private": true,
   "engines": {
     "node": "22.x"
@@ -10,11 +10,13 @@
     "build": "node scripts/copy-pdfjs.mjs && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:db": "bash supabase/tests/run.sh"
+    "test:db": "bash supabase/tests/run.sh",
+    "test:admin": "node --env-file-if-exists=.env.local --env-file-if-exists=.env.test.local scripts/test-admin.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.1",
+    "gsap": "^3.15.1",
     "next": "^16.5.2",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",

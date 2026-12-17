@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { uploadDrawing } from "@/lib/admin/upload";
 import type { Drawing } from "@/lib/content/types";
 import { mediaUrl } from "@/lib/format";
+import { Thumb } from "./media";
 
 /** Add, replace or remove a project's original PDF, and name its pages. */
 export function DrawingField({ value, editable, onChange }: { value: Drawing | null; editable: boolean; onChange: (d: Drawing | null) => void }) {
@@ -33,8 +34,7 @@ export function DrawingField({ value, editable, onChange }: { value: Drawing | n
       {value && <details><summary>Page names</summary>
         <ul className="drawing-pages">{value.pages.map((p, i) => (
           <li key={p.src}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={mediaUrl(p.src)!} alt="" loading="lazy" />
+            <Thumb path={p.src} width={220} />
             <input aria-label={`Name of page ${i + 1}`} placeholder={`Page ${i + 1}`} value={p.title} maxLength={120} disabled={!editable}
               onChange={(e) => onChange({ ...value, pages: value.pages.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)) })} />
           </li>))}</ul></details>}

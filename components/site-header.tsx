@@ -10,15 +10,26 @@ export function SiteHeader({ nav, company }: { nav: Settings["navigation"]; comp
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [away, setAway] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 40);
+    // The bar steps aside while the visitor reads on, and returns at the first scroll back up.
+    let last = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      // On the homepage the bar stays clear for as long as the opening picture is behind it.
+      setScrolled(y > (path === "/" ? window.innerHeight - 90 : 40));
+      if (Math.abs(y - last) < 6) return;
+      setAway(y > last && y > 400);
+      last = y;
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
-  }, []);
-  useEffect(() => setOpen(false), [path]);
+  }, [path]);
+  useEffect(() => { setOpen(false); setAway(false); }, [path]);
+  useEffect(() => { document.documentElement.toggleAttribute("data-header-away", away && !open); }, [away, open]);
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", open);
     if (!open) return;
@@ -29,7 +40,7 @@ export function SiteHeader({ nav, company }: { nav: Settings["navigation"]; comp
 
   const current = (href: string) => (href === "/" ? path === "/" : path.startsWith(href)) ? ("page" as const) : undefined;
   return (
-    <header className="site-header" data-over={path === "/" || undefined} data-scrolled={scrolled || undefined} data-open={open || undefined}>
+    <header className="site-header" data-over={path === "/" || undefined} data-scrolled={scrolled || undefined} data-open={open || undefined} data-away={(away && !open) || undefined}>
       <div className="bar">
         <Link href="/" className="home" aria-label={`${company.name}, home`}><Lockup name={company.name} /></Link>
         <nav className="desk" aria-label="Main">

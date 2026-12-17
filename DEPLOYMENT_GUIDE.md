@@ -1,5 +1,7 @@
 # Deployment guide
 
+**Updating from 1.2.0 or 1.3.0 to 2.0.0?** Run one migration, `0009_founder_and_homepage.sql` (part 1), then do part 2 and let Vercel deploy. From 1.2.0, also check that Vercel runs near your database (part 3, Function region).
+
 Follow the parts in this order. The database comes before the Vercel build, because the build reads its content from Supabase.
 
 1. [Database](#1-database-supabase)
@@ -12,7 +14,7 @@ Follow the parts in this order. The database comes before the Vercel build, beca
 
 ### See what is already there
 
-Open **SQL Editor** in Supabase and run `supabase/check_status.sql`. It only reads, and lists all eight migrations as `applied` or `MISSING`.
+Open **SQL Editor** in Supabase and run `supabase/check_status.sql`. It only reads, and lists all nine migrations as `applied` or `MISSING`.
 
 ### Back up
 
@@ -32,9 +34,11 @@ Open each missing file from `supabase/migrations`, paste its whole content into 
 | 6 | `0006_project_data.sql` | Project details | Fills blank fields only |
 | 7 | `0007_project_drawings.sql` | Architectural PDFs, expected completion, super admin rule for drawings | Adds only |
 | 8 | `0008_approved_details.sql` | Approved details and the three drawing sets | Fills blanks and updates values written by 0006. Dashboard edits are kept |
+| 9 | `0009_founder_and_homepage.sql` | Official designation, homepage headlines | Changes the title only if it is still a form of "Chairman". Adds one settings row |
 
-- **Already running the first version?** Run only 5 to 8.
-- **New, empty project?** Run all eight.
+- **Already running 1.2.0 or 1.3.0?** Run only 9.
+- **Already running the first version?** Run only 5 to 9.
+- **New, empty project?** Run all nine.
 - Never run 1, 2, 3, 5 or 7 twice. They stop with an "already exists" error.
 
 Run `check_status.sql` again. Every line should say `applied`.
@@ -90,7 +94,7 @@ git status
 Read the list before you go on. No `.env` file should be in it. Then:
 
 ```bash
-git commit -m "Project pages, architectural drawings and dashboard upgrade"
+git commit -m "ANH, the experience: version 2.0"
 git push -u origin release
 ```
 
@@ -139,6 +143,10 @@ Set these in **Project → Settings → Environment Variables** before the first
 | Root directory | the folder that holds `package.json` |
 | Node.js | 22.x, from `package.json` |
 
+### Function region
+
+Under **Settings → Functions → Function Regions**, choose the region nearest to your Supabase database, then redeploy. New projects run in Washington, D.C. by default, which makes every dashboard page slower if the database is in Asia. Supabase shows its region under **Project Settings → General**.
+
 ### Deploy
 
 1. **New project:** **Add New → Project**, import the repository, add the variables, then deploy.
@@ -166,6 +174,8 @@ A failed build never replaces the version that is already online. To go back aft
 ### Public website
 
 - [ ] The homepage opens with Brahmaputra Arch Lake View as the hero image
+- [ ] Scroll the whole homepage slowly, on a computer and on a phone
+- [ ] Homepage, About and Our People show **Founder & Chairman, Apon Niketon Holdings**
 - [ ] All four project pages open, with images and correct details
 - [ ] Bonoful Tower, Brahmaputra and Maison One show **Architectural Plans & Building Drawings**; Maskanda does not
 - [ ] In each viewer: change page, zoom, full screen

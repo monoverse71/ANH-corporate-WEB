@@ -2,10 +2,11 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { supabaseAnonKey, supabaseUrl } from "@/lib/env";
 
-/** Acts as the signed-in person. Row Level Security decides what it can reach. */
-export async function serverClient() {
+/** Acts as the signed-in person. Row Level Security decides what it can reach. Shared within one page render. */
+export const serverClient = cache(async () => {
   const jar = await cookies();
   return createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {
@@ -16,7 +17,7 @@ export async function serverClient() {
       },
     },
   });
-}
+});
 
 /** Bypasses RLS. Used only to send invitations, after the caller is confirmed as a super admin. */
 export function inviteClient() {

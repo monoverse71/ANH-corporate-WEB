@@ -17,7 +17,11 @@ run -c "update projects set status='Edited status', summary='Edited summary', fe
 for f in 0005_project_details 0006_project_data 0006_project_data; do run -f "$m/$f.sql"; done
 run -c "update projects set unit_size='Edited size' where slug='maskanda-garden-city'"
 for f in 0007_project_drawings 0008_approved_details 0008_approved_details; do run -f "$m/$f.sql"; done
+# staff have since reworded the introduction and added the portrait; 0009 may touch neither
+run -c "update site_settings set value = value || '{\"intro\":\"Edited intro\",\"photo_path\":\"site/portrait.webp\"}' where key='leadership'"
+for f in 0009_founder_and_homepage 0009_founder_and_homepage; do run -f "$m/$f.sql"; done
 check upgrade.sql
+check founder.sql
 check access.sql
 if grep -qE 'ERROR|FAIL' "$log"; then echo "Database checks FAILED"; exit 1; fi
 echo "$(grep -c '^ok' "$log") database checks passed"

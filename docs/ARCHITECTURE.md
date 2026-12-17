@@ -27,6 +27,12 @@ Also enforced by the database: a testimonial or partner cannot be published with
 
 **Files.** The `site-media` bucket is public, so images load quickly. File names are random and cannot be listed by visitors, but anyone holding the exact link to a file can open it, even if the entry using it is a draft. Do not upload private documents there. Uploaded photos are redrawn in the browser, which removes location data.
 
+## Homepage
+
+`app/(site)/page.tsx` is rendered on the server and is complete without JavaScript. Two small client components sit on top: `rooms.tsx` (the four views) and `motion.tsx`, which loads `lib/motion/home.ts` after the first screen. Scenes are pinned by CSS in `home.css`; GSAP only maps scroll position to transform, opacity and clip-path.
+
+`content/experience.ts` says which composition a project gets. A project that is not listed gets the plain one.
+
 ## Adding things later
 
 - **A field**: add the column in a new migration, then one line in `lib/admin/modules.ts`. The form, validation and saving follow from it. Then show it in the public component.

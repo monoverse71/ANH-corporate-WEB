@@ -151,13 +151,20 @@ export const CONTENT_GROUPS: SettingGroup[] = [
   { key: "principles", title: "How we work (About page)", fields: [{ name: "headline", label: "Headline", type: "text", max: 160 }, titled("items", "Principles")] },
   { key: "approach", title: "Corporate approach", fields: [
     { name: "headline", label: "Headline", type: "text", max: 160 }, { name: "text", label: "Text", type: "textarea", max: 400 }, titled("items", "Values")] },
-  { key: "leadership", title: "Leadership", help: "Use only information the Chairman's office has confirmed.", fields: [
+  { key: "leadership", title: "Leadership", help: "Use only information the Founder & Chairman's office has confirmed. His official designation is: Founder & Chairman, Apon Niketon Holdings.", fields: [
     { name: "name", label: "Name", type: "text", max: 120, required: true },
     { name: "title", label: "Title", type: "text", max: 160, required: true },
     { name: "intro", label: "Introduction", type: "textarea", max: 2000 },
     { name: "photo_path", label: "Official photograph", type: "image", folder: "site" },
     { name: "profile_url", label: "Profile website", type: "url", required: true },
     { name: "cta_label", label: "Button label", type: "text", max: 60, required: true } ] },
+  { key: "experience", title: "Homepage chapters", help: "Headlines between the homepage chapters. The projects themselves are edited under Projects.", fields: [
+    { name: "projects_headline", label: "Projects: headline", type: "text", max: 90, required: true },
+    { name: "projects_text", label: "Projects: text", type: "textarea", max: 300 },
+    { name: "rooms_headline", label: "Architecture and lifestyle: headline", type: "text", max: 90, required: true },
+    { name: "rooms_text", label: "Architecture and lifestyle: text", type: "textarea", max: 300 },
+    { name: "closing_headline", label: "Closing: headline", type: "text", max: 90, required: true },
+    { name: "closing_text", label: "Closing: text above the contact details", type: "textarea", max: 300 } ] },
   { key: "navigation", title: "Navigation", help: "Links within the site start with a slash, for example /projects.", fields: [
     { name: "items", label: "Menu items", type: "rows", max: 8, columns: [{ name: "label", label: "Label" }, { name: "href", label: "Link" }] },
     { name: "cta_label", label: "Button label", type: "text", max: 40, required: true } ] },

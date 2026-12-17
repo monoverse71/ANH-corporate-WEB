@@ -2,15 +2,17 @@ import Link from "next/link";
 import type { Project, Settings } from "@/lib/content/types";
 import { telHref, waHref } from "@/lib/format";
 import { Lockup, Mark } from "./brand";
+import { Lines } from "./ui";
 
 export function SiteFooter({ settings, projects }: { settings: Settings; projects: Project[] }) {
   const { company, navigation, footer, leadership } = settings;
   return (
     <footer className="site-footer">
       <Mark className="ghost-mark" />
+      {company.slogan && <p className="wrap foot-sign"><Lines text={company.slogan} /></p>}
       <div className="wrap foot-grid">
         <div className="foot-brand">
-          <Lockup name={company.name} slogan={company.slogan} />
+          <Lockup name={company.name} />
           <p>{footer.intro}</p>
         </div>
         <nav aria-label="Footer"><h2>Company</h2><ul>
@@ -28,7 +30,7 @@ export function SiteFooter({ settings, projects }: { settings: Settings; project
       </div>
       <div className="wrap foot-end">
         <p>© {new Date().getFullYear()} {company.name}. All rights reserved.</p>
-        <p><a href={company.facebook_url} rel="noopener">Facebook</a><a href={leadership.profile_url} rel="noopener">Chairman&apos;s portfolio</a></p>
+        <p><a href={company.facebook_url} rel="noopener">Facebook</a><a href={leadership.profile_url} rel="noopener">Founder &amp; Chairman&apos;s website</a></p>
       </div>
     </footer>
   );

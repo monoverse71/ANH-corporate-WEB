@@ -5,6 +5,10 @@ import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from "@/lib/env";
 /**
  * Keeps the session fresh and turns away visitors who are not signed in.
  * This is the first gate only: every page and action checks the role again, and the database enforces it.
+ *
+ * getClaims verifies the signature of the session token. With Supabase's current signing keys that needs no
+ * network call. Projects still on the older shared secret are checked with the Auth server, as before.
+ * Sessions that were ended early are caught by getAdmin, which always asks the Auth server.
  */
 export async function proxy(request: NextRequest) {
   if (!isSupabaseConfigured) return NextResponse.next();
@@ -19,9 +23,9 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  const { data } = await supabase.auth.getUser();
+  const { data } = await supabase.auth.getClaims().catch(() => ({ data: null }));
   const open = ["/admin/login", "/admin/forgot"].includes(request.nextUrl.pathname);
-  if (!data.user && !open) {
+  if (!data?.claims?.sub && !open) {
     const to = NextResponse.redirect(new URL("/admin/login", request.url));
     response.cookies.getAll().forEach((c) => to.cookies.set(c));
     return to;

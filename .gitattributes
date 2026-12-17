@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# Keep the original drawings, images and fonts byte for byte, on every computer.
+*.pdf   binary
+*.webp  binary
+*.jpg   binary
+*.png   binary
+*.woff2 binary

@@ -1,14 +1,15 @@
 "use client";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { browserClient } from "@/lib/supabase/browser";
 import { upload, type Asset } from "@/lib/admin/upload";
 import type { Folder } from "@/lib/admin/modules";
 import { isVideoPath, mediaUrl } from "@/lib/format";
 
-export function Thumb({ path, alt = "" }: { path: string; alt?: string }) {
+/** A small preview. `width` is the size it is shown at, so a list never downloads full-size photographs. */
+export function Thumb({ path, alt = "", width = 240 }: { path: string; alt?: string; width?: number }) {
   if (path.endsWith(".pdf")) return <a className="pdf-tile" href={mediaUrl(path)!} target="_blank" rel="noopener">PDF<span>{alt}</span></a>;
-  // Plain elements: the dashboard shows many one-off previews that are not worth optimising.
-  return isVideoPath(path) ? <video src={`${mediaUrl(path)}#t=0.1`} muted preload="metadata" aria-label={alt || "Video"} /> : <img src={mediaUrl(path)!} alt={alt} loading="lazy" />;
+  return isVideoPath(path) ? <video src={`${mediaUrl(path)}#t=0.1`} muted preload="metadata" aria-label={alt || "Video"} /> : <Image src={mediaUrl(path)!} alt={alt} width={width} height={width} />;
 }
 
 function Library({ video, onPick, onClose }: { video: boolean; onPick: (p: string) => void; onClose: () => void }) {
@@ -24,7 +25,7 @@ function Library({ video, onPick, onClose }: { video: boolean; onPick: (p: strin
     <dialog ref={ref} className="library" onClose={onClose} aria-label="Media library">
       <header><h2>Media library</h2><button type="button" className="b" onClick={() => ref.current?.close()}>Close</button></header>
       {!items ? <p>Loading…</p> : !items.length ? <p>Nothing here yet. Upload a file first.</p>
-        : <ul className="tiles">{items.map((a) => <li key={a.id}><button type="button" onClick={() => { onPick(a.path); ref.current?.close(); }}><Thumb path={a.path} alt={a.alt || a.path} /></button></li>)}</ul>}
+        : <ul className="tiles">{items.map((a) => <li key={a.id}><button type="button" onClick={() => { onPick(a.path); ref.current?.close(); }}><Thumb path={a.path} alt={a.alt || a.path} width={180} /></button></li>)}</ul>}
     </dialog>
   );
 }

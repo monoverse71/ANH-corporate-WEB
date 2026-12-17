@@ -1,8 +1,26 @@
-# Release report, version 1.2.0
+# Release report
+
+## Version 2.0.0, 17 December 2026
+
+A new public experience, and the official designation Founder & Chairman. **One migration to run by hand: `0009_founder_and_homepage.sql`.** No new environment variables. One new package, `gsap`.
+
+Chapters, tests, files, limits and what needs approval are in [docs/EXPERIENCE_REPORT.md](docs/EXPERIENCE_REPORT.md).
+
+---
+
+## Version 1.3.0, 17 December 2026
+
+Faster dashboard navigation. **No new migrations and no new environment variables.** If version 1.2.0 is running, push the code and redeploy.
+
+Cause, measurements, tests and changed files are in [docs/PERFORMANCE_REPORT.md](docs/PERFORMANCE_REPORT.md). Build and packaging checks below were repeated for this version and passed. The browser checks are now 109.
+
+---
+
+## Version 1.2.0
 
 16 December 2026. Complete source for manual GitHub upload and Vercel deployment. Nothing was pushed, deployed, or run against any Supabase project.
 
-## Result
+### Result
 
 Ready for manual upload. Start with [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md).
 

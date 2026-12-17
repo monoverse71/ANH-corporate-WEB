@@ -34,7 +34,7 @@ select public.t('anon', 'sees only published employees', 'rows:1', 'select * fro
 select public.t('anon', 'cannot see gallery of a draft project', 'rows:0', $$select * from public.project_gallery where path = 'projects/secret.webp'$$);
 select public.t('anon', 'sees no drafts or future-dated updates', 'rows:1', 'select * from public.corporate_updates');
 select public.t('anon', 'sees media of visible updates only', 'rows:1', 'select * from public.update_media');
-select public.t('anon', 'reads public settings', 'rows:9', 'select * from public.site_settings');
+select public.t('anon', 'reads public settings', 'rows:10', 'select * from public.site_settings');
 select public.t('anon', 'cannot read inquiries', 'denied', 'select * from public.contact_inquiries');
 select public.t('anon', 'cannot write inquiries directly', 'denied', $$insert into public.contact_inquiries (name, phone, message) values ('Bot', '123456', 'direct insert')$$);
 select public.t('anon', 'cannot read profiles', 'denied', 'select * from public.profiles');

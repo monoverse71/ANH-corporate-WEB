@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
 import { AccessForm, InviteForm } from "@/components/admin/people";
-import { requireAdmin } from "@/lib/admin/auth";
+import { loadWithAdmin } from "@/lib/admin/auth";
 import type { Permission } from "@/lib/admin/permissions";
-import { serverClient } from "@/lib/supabase/server";
 export const metadata: Metadata = { title: "Users and roles" };
 export default async function Users() {
-  const me = await requireAdmin("super");
-  const db = await serverClient();
-  const [people, roles, perms] = await Promise.all([
+  const [me, [people, roles, perms]] = await loadWithAdmin("super", (db) => Promise.all([
     db.from("profiles").select("id,email,full_name").order("created_at"), db.from("user_roles").select("user_id,role"), db.from("user_permissions").select("user_id,permission"),
-  ]);
+  ]));
   return (
     <>
       <header className="top"><div><h1>Users and roles</h1><p>A super admin manages everything. A content editor manages only what you tick, and never roles.</p></div></header>

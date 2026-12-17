@@ -1,5 +1,5 @@
 // Starting content, shown until Supabase is connected. After that, the dashboard owns the copy.
-// The same project details are in supabase/migrations (0004, 0006 and 0008).
+// The same project details are in supabase/migrations (0004, 0006, 0008 and 0009).
 import type { Project, Settings } from "../lib/content/types";
 import drawings from "./drawings.json";
 
@@ -55,11 +55,19 @@ export const settings: Settings = {
   },
   leadership: {
     name: "Raihan Bin Sumon",
-    title: "Chairman, Apon Niketon Holdings",
+    title: "Founder & Chairman, Apon Niketon Holdings",
     intro: "Raihan Bin Sumon leads Apon Niketon Holdings and its residential and commercial real estate development in Mymensingh. His official website presents his work and the organizations he leads.",
     photo_path: "",
     profile_url: "https://www.raihanbinsumon.info/",
-    cta_label: "Explore Chairman's Profile",
+    cta_label: "Visit the Official Profile",
+  },
+  experience: {
+    projects_headline: "Every address has its own light.",
+    projects_text: "Dusk over the courts, a clear morning, deep night, the last violet hour. Meet our active projects, each in the light it was pictured in.",
+    rooms_headline: "From the drawing board to the rooftop",
+    rooms_text: "Look closer at how a building is planned, shaped and lived in. Select a point on a picture to see what it shows.",
+    closing_headline: "Come and see what we are building.",
+    closing_text: "For project information, land proposals or partnership discussions, call, message or write to us.",
   },
   navigation: {
     items: [
